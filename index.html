@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 ¡Feliz Cumpleaños! 🐾 🎂</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #fff7e6, #ffe4f0, #dff8ff);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    /* Título con animación */
+    .title {
+      font-family: 'Comic Sans MS', cursive;
+      font-size: 4.5rem;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 10px #ff0077, 0 0 30px #00e5ff;
+      animation: colorShift 5s infinite ease-in-out;
+    }
+
+    @keyframes colorShift {
+      0%,100% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(180deg); }
+    }
+
+    /* Confeti animado */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ff65a3;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Carrusel */
+    .carousel {
+      position: relative;
+      width: 90%;
+      max-width: 360px;
+      height: 520px;
+      margin: 2rem auto;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      background: white;
+    }
+
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .carousel-inner img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 1.5rem;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255,255,255,0.7);
+      border: none;
+      border-radius: 50%;
+      padding: 0.6rem 0.9rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #333;
+    }
+
+    .carousel-btn:hover { background-color: rgba(255,255,255,0.95); }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* Snoopy decoraciones flotantes */
+    .snoopy {
+      position: absolute;
+      width: 90px;
+      opacity: 0.85;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .top-left { top: 20px; left: 30px; animation-delay: 0s; }
+    .bottom-right { bottom: 20px; right: 30px; animation-delay: 2s; }
+    .bottom-left { bottom: 20px; left: 30px; animation-delay: 1s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Botón sorpresa */
+    .btn-surprise {
+      background: linear-gradient(90deg, #ff65a3, #7afcff);
+      padding: 1rem 2rem;
+      color: white;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-surprise:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Galería */
+    .gallery img {
+      width: 100%;
+      border-radius: 1rem;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Sección de mensajes */
+    .card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover { transform: scale(1.03); }
+  </style>
+</head>
+<body>
+
+  <!-- Confeti -->
+  <div id="confetti-container"></div>
+
+  <!-- Snoopy decoraciones -->
+  <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Snoopy_Peanuts.png" class="snoopy top-left" alt="Snoopy decorativo">
+  
+  <!-- Encabezado -->
+  <section class="text-center mt-12">
+    <h1 class="title mb-4">🎉 ¡Feliz Cumpleaños! 🎂</h1>
+    <p class="text-lg text-gray-700 max-w-xl mx-auto"></p>
+  </section>
+
+  <!-- Carrusel -->
+  <div class="carousel">
+    <div class="carousel-inner" id="carouselInner">
+      <img src="img/c1.png" alt="Foto 1">
+      
+      
+    </div>
+    
+  </div>
+
+  <!-- Mensajes -->
+  <section class="grid gap-6 grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto mt-10 px-4">
+    <div class="card">
+      <h3 class="font-bold text-xl text-pink-500">💌 Scarlett</h3>
+      <p>Hola amiga Eunice… muy feliz cumpleaños !!! Te conocí hace unos meses pero me he dado cuento que eres una persona muy linda, empática, inteligente y muy capaz, es por eso que estoy segura que todo lo que te propongas lo lograrás,
+         cuentas conmigo para lo que necesites y espero podamos seguir riéndonos de muchas cosas. Disfruta tu día.</p>
+    </div>
+    <div class="card">
+      <h3 class="font-bold text-xl text-pink-500">💌  Majo</h3>
+      <p>Hola euu!! Feliz cumpleee 🥳 espero que te la pases increíble en este día, 
+        te deseo de todo corazón lo mejor y toda la felicidad del mundo, 
+        que todos tus deseos se hagan realidad y que te consientan muchísimooo 💖 </p>
+    </div>
+    <div class="card">
+        <h3 class="font-bold text-xl text-pink-500">💌  Day</h3>
+        <p>Feliz cumpleaños, eunice bonita ✨
+          Te deseo todo lo maravilloso del mundo, porque personas como tú merecen solo cosas hermosas en la vida.
+           Eres una niña increíble, con un corazón lleno de luz, de amor y de bondad. 
+           Gracias por tu amistad, que en tan poco tiempo te has ganado mi cariño,
+            que la vida te abrace con felicidad, que nunca te falte amor y que cada sueño que tengas se te cumpla, 
+            Te quiero.
+          Disfruta tu día 💖🎂</p>
+    </div>
+    <div class="card">
+        <h3 class="font-bold text-xl text-sky-500">💌  Mau</h3>
+        <p>Feliz cumpleaños, Eunice. Espero de todo corazón que te la pases increíble y que tu día esté lleno de momentos bonitos. 
+          Eres una persona muy especial para mí y no sabes lo mucho que me alegra haberte conocido este año. 
+          Te mando un abrazo enorme, con mucho cariño. 💖🎉</p>
+    </div>
+    <div class="card">
+      <h3 class="font-bold text-xl text-pink-500">💌  Vale López</h3>
+      <p>Hola Eunice hermosaaaaa! Espero estes teniendo una día lleno de alegría y mucho amor, que estés rodeada siempre de bendiciones y que te llenen de muchos besos y abrazos, 
+        que cumplas muchos muchos años más de vida y que tú camino esté lleno de éxito 💝💝</p>
+  </div>
+  <div class="card">
+    <h3 class="font-bold text-xl text-pink-500">💌  Dani</h3>
+    <p>Feliz cumpleaños, amiga Eunice💕
+      Aunque llevamos poco tiempo de conocernos, quiero que sepas que te he agarrado muchísimo cariño.
+       Eres una persona especial y me alegra que la vida nos haya cruzado en la uni.
+      Deseo de corazón que nuestra amistad siga creciendo y dure por mucho tiempo más. 
+      Que cumplas todas tus metas y que todo lo que te propongas lo logre, porque eres una gran persona y te mereces lo mejor.
+      Que hoy, mañana y siempre la vida te regale días increíbles✨</p>
+</div>
+<div class="card">
+  <h3 class="font-bold text-xl text-pink-500">💌  Angie</h3>
+  <p>Eunice de mi corazón ¡Feliz cumpleaños!
+    Te deseo lo mejor en esta nueva etapa de tu vida...mucha salud, amor y muchos éxitos para ti. 
+    Eres una niña que irradia mucha luz.
+    
+    Que este nuevo añito que cumples sea único!
+    Muchas felicidades, abrazotes
+    Te quiere Angie 💗🎂</p>
+</div>
+<div class="card">
+  <h3 class="font-bold text-xl text-pink-500">💌  Andrea</h3>
+  <p>Holaa, feliz cumpleaños ✨🎂 espero que te la pases muy bien en este día especial.
+    Quiero decirte que eres una hermosa e increíble persona, muy sincera y capaz de muchas cosas 🫂🎂📌
+    
+    HBD 🎂</p>
+</div>
+<div class="card">
+  <h3 class="font-bold text-xl text-pink-500">💌  Soff</h3>
+  <p>¡Feliz cumpleaños Eunice!
+    Que tu día esté lleno de cosas buenas, risas y  buena vibra. Feliz vuelta al sol, 
+    que tu sonrisa tan linda siga así, de todo corazón deseo que este nuevo año te regale días llenos de alegría y sobre todo llenos de tranquilidad, 
+    que tus metas se acerquen un poquito más y que encuentres motivación en cada paso que des, sigue brillando con esa sonrisa tan cálida que te caracteriza, disfruta tu día rodeada de cariño, risas y todo lo que te haga sentir especial.
+    Muchas felicidades euni.
+    Atte: Tu compañera soff💕</p>
+</div>
+<div class="card">
+  <h3 class="font-bold text-xl text-sky-500">💌  Rodrigo</h3>
+  <p>Feliz cumpleaños Eunice, muchas felicidades, que te la pases super bien en tu cumpleaños, que te den abrazos, 
+    que te den regalos y que seas muy feliz, ¡te queremos mucho!</p>
+</div>
+  </section>
+
+  <!-- Galería de recuerdos -->
+  <section class="mt-12 max-w-5xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center text-pink-500 mb-6">📸</h2>
+    <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gallery">
+      <img src="img/acua.jpeg" alt="Recuerdo 1">
+      <img src="img/f1.JPG" alt="Recuerdo 2">
+      <img src="img/f2.JPG" alt="Recuerdo 3">
+      <img src="img/f3.JPG" alt="Recuerdo 4">
+      <img src="img/f4.JPG" alt="Recuerdo 5">
+      
+    </div>
+  </section>
+
+  <!-- Botón sorpresa -->
+  <div class="text-center mt-12 mb-8">
+    <button class="btn-surprise" id="surpriseBtn">🎁 Sorpresa de Snoopy</button>
+    <div id="surprise" class="hidden mt-6">
+      <img src="img/snoo1.gif" alt="Snoopy bailando" class="mx-auto rounded-2xl w-60 shadow-lg">
+      <p class="mt-4 text-pink-600 text-lg font-semibold">¡Snoopy también te desea un feliz cumpleaños! 🐶🎶</p>
+    </div>
+  </div>
+
+  <footer class="text-center text-gray-600 mb-6 mt-10">
+    
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+  
+      // 🎉 Confeti
+      const confettiContainer = document.getElementById('confetti-container');
+      if (confettiContainer) {
+        for (let i = 0; i < 40; i++) {
+          const c = document.createElement('div');
+          c.classList.add('confetti');
+          c.style.left = Math.random() * 100 + 'vw';
+          c.style.background = ['#ff65a3','#7afcff','#fff740','#feff9c'][Math.floor(Math.random()*4)];
+          c.style.animationDuration = (3 + Math.random() * 3) + 's';
+          confettiContainer.appendChild(c);
+        }
+      }
+  
+      // 🎠 Carrusel
+      const carouselInner = document.getElementById('carouselInner');
+      if (carouselInner) {
+        const images = carouselInner.querySelectorAll('img');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let index = 0;
+  
+        function showSlide() {
+          carouselInner.style.transform = `translateX(${-index * 100}%)`;
+        }
+  
+        function nextSlide() {
+          index = (index + 1) % images.length;
+          showSlide();
+        }
+  
+        function prevSlide() {
+          index = (index - 1 + images.length) % images.length;
+          showSlide();
+        }
+  
+        nextBtn?.addEventListener('click', nextSlide);
+        prevBtn?.addEventListener('click', prevSlide);
+        setInterval(nextSlide, 4000);
+      }
+  
+      // 🎁 Botón sorpresa (AQUÍ estaba el problema)
+      const surpriseBtn = document.getElementById('surpriseBtn');
+      const surpriseDiv = document.getElementById('surprise');
+  
+      if (surpriseBtn && surpriseDiv) {
+        surpriseBtn.addEventListener('click', () => {
+          surpriseDiv.classList.toggle('hidden');
+        });
+      }
+  
+    });
+  </script>
+  
+</body>
+</html>
